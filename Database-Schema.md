@@ -1,0 +1,41 @@
+## Users table
+
+| **column name**  | **data type** | **details**               |
+| ---------------- | ------------- | ------------------------- |
+| `id`             | integer       | not null, primary key     |
+| `username`       | string(50)    | not null, unique          |
+| `email`          | string(50)    | not null, unique          |
+| `hashedPassword` | binary string | not null                  |
+| `goBy`           | string(50)    |                           |
+| `picture`        | string(255)   |                           |
+| `mentorDesc`     | text          | <not null if mentee null> |
+| `menteeDesc`     | text          | <not null if mentor null> |
+| `createdAt`      | datetime      | not null                  |
+| `updatedAt`      | datetime      | not null                  |
+
+- unique index on `username`
+- unique index on `email`
+- Sequelize `hasMany` `Discussions` association
+- Sequelize `hasMany` `Goals` association
+- Sequelize `belongsToMany` `Users` associations through `Connections`; NOTE: `foreignKey` should point to the `id` of the perspective of the `User` _being examined for the relationship_, so 
+
+   1\. for _Mentoring_ someone else, "I" (my `id`) is the `foreignKey` and in that relation is in the `mentorId` position on the `Connections` table, while who I am mentoring is the `otherKey` set to that other user's `userId`, then
+
+   2\. for who is a _Mentor_ of "me" (my `id`), again, is the `foreignKey` and in that relation is in the `userId` position on the `Connections` table, while who is my Mentor is the `otherKey` and has their `id` in the `mentorId` position of the table. Here is the example layout of that relation:
+  ```
+  Users.belongsToMany(models.Users, {through: Connections, as: "mentoring", foreignKey: "mentorId", otherKey: "userId"});
+  Users.belongsToMany(models.Users, {through: Connections, as: "learning", foreignKey: "userId", otherKey: "mentorId"});
+  ```
+## Connections table
+
+| **column name**  | **data type** | **details**               |
+| ---------------- | ------------- | ------------------------- |
+| `id`             | integer       | not null, primary key     |
+| `userId`         | integer       | not null, foreign key     |
+| `mentorId`       | integer       | not null, foreign key     |
+| `createdAt`      | datetime      | not null                  |
+| `updatedAt`      | datetime      | not null                  |
+
+- Sequelize `hasMany` `Discussions` association
+- Sequelize `hasMany` `Goals` association
+
