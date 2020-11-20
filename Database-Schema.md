@@ -50,3 +50,18 @@
 | `updatedAt`      | datetime      | not null                  |
 
 - Sequelize `belongsTo` `Connections` association
+
+## Goals table
+
+| **column name**  | **data type** | **details**               |
+| ---------------- | ------------- | ------------------------- |
+| `id`             | integer       | not null, primary key     |
+| `connectionId`   | integer       | not null, foreign key     |
+| `title`          | string(50)    | not null                  |
+| `summary`        | string(255)   |                           |
+| `stepsList`      | json          |                           |
+| `achievement`    | float         | min 0 max 100             |
+| `createdAt`      | datetime      | not null                  |
+| `updatedAt`      | datetime      | not null                  |
+
+- Sequelize `belongsTo` `Connections` association
