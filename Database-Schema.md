@@ -15,8 +15,6 @@
 
 - unique index on `username`
 - unique index on `email`
-- Sequelize `hasMany` `Discussions` association
-- Sequelize `hasMany` `Goals` association
 - Sequelize `belongsToMany` `Users` associations through `Connections`; NOTE: `foreignKey` should point to the `id` of the perspective of the `User` _being examined for the relationship_, so 
 
    1\. for _Mentoring_ someone else, "I" (my `id`) is the `foreignKey` and in that relation is in the `mentorId` position on the `Connections` table, while who I am mentoring is the `otherKey` set to that other user's `userId`, then
@@ -28,14 +26,27 @@
   ```
 ## Connections table
 
-| **column name**  | **data type** | **details**               |
-| ---------------- | ------------- | ------------------------- |
-| `id`             | integer       | not null, primary key     |
-| `userId`         | integer       | not null, foreign key     |
-| `mentorId`       | integer       | not null, foreign key     |
-| `createdAt`      | datetime      | not null                  |
-| `updatedAt`      | datetime      | not null                  |
+| **column name**  | **data type** | **details**                                  |
+| ---------------- | ------------- | -------------------------------------------- |
+| `id`             | integer       | not null, primary key                        |
+| `userId`         | integer       | not null, foreign key                        |
+| `mentorId`       | integer       | not null, foreign key                        |
+| `status`         | enum          | values: 'pending', 'established', 'rejected' |
+| `createdAt`      | datetime      | not null                                     |
+| `updatedAt`      | datetime      | not null                                     |
 
 - Sequelize `hasMany` `Discussions` association
 - Sequelize `hasMany` `Goals` association
 
+## Discussions table
+
+| **column name**  | **data type** | **details**               |
+| ---------------- | ------------- | ------------------------- |
+| `id`             | integer       | not null, primary key     |
+| `connectionId`   | integer       | not null, foreign key     |
+| `title`          | string(255)   | not null                  |
+| `stream`         | json          | <object of posts>         |
+| `createdAt`      | datetime      | not null                  |
+| `updatedAt`      | datetime      | not null                  |
+
+- Sequelize `belongsTo` `Connections` association
