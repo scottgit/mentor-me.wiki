@@ -4,7 +4,7 @@
       * Unique username
       * Unique email
       * Non-unique Go-by names
-      * A profile pic (that should be an actual picture of oneself)
+      * A profile pic (that should be an actual picture of oneself; for now, using URL; BONUS: upload pic)
       * A description that contains fields for "As Mentor" and "As Mentee" (a person is not required to be both, the default of each is "not applicable," but at least one needs filled out)
    * Demo guest login to try the site out
    * Only logged in users can Connect, Discuss, and Make/Achieve Steps toward Goals
