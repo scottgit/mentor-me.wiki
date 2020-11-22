@@ -9,6 +9,8 @@
 | `goBy`           | string(50)    |                           |
 | `picture`        | string(255)   |                           |
 | `mentorDesc`     | text          | <not null if mentee null> |
+| `mentorIsPublic` | bool          | not null, default false   |
+| `menteeIsPublic` | bool          | not null, default false   |
 | `menteeDesc`     | text          | <not null if mentor null> |
 | `createdAt`      | datetime      | not null                  |
 | `updatedAt`      | datetime      | not null                  |
