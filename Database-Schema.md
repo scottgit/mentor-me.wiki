@@ -1,19 +1,20 @@
 ## Users table
 
-| **column name**  | **data type** | **details**               |
-| ---------------- | ------------- | ------------------------- |
-| `id`             | integer       | not null, primary key     |
-| `username`       | string(50)    | not null, unique          |
-| `email`          | string(50)    | not null, unique          |
-| `hashedPassword` | binary string | not null                  |
-| `goBy`           | string(50)    |                           |
-| `picture`        | string(255)   |                           |
-| `mentorDesc`     | text          | <not null if mentee null> |
-| `mentorIsPublic` | bool          | not null, default false   |
-| `menteeIsPublic` | bool          | not null, default false   |
-| `menteeDesc`     | text          | <not null if mentor null> |
-| `createdAt`      | datetime      | not null                  |
-| `updatedAt`      | datetime      | not null                  |
+| **column name**  | **data type** | **details**                 |
+| ---------------- | ------------- | --------------------------- |
+| `id`             | integer       | not null, primary key       |
+| `username`       | string(50)    | not null, unique            |
+| `email`          | string(50)    | not null, unique            |
+| `hashedPassword` | binary string | not null                    |
+| `goBy`           | string(50)    |                             |
+| `picture`        | string(255)   |                             |
+| `gender`         | enum          | values: Male, Female, Other |
+| `mentorDesc`     | text          | <not null if mentee null>   |
+| `mentorIsPublic` | bool          | not null, default false     |
+| `menteeIsPublic` | bool          | not null, default false     |
+| `menteeDesc`     | text          | <not null if mentor null>   |
+| `createdAt`      | datetime      | not null                    |
+| `updatedAt`      | datetime      | not null                    |
 
 - unique index on `username`
 - unique index on `email`
