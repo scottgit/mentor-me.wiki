@@ -5,7 +5,9 @@
       * Unique email
       * Non-unique Go-by names
       * A profile pic (that should be an actual picture of oneself; for now, is optional using URL; BONUS: mandatory with upload pic)
+      * Gender (users may only be comfortable with mentoring from certain genders in a topical area)
       * A description that contains fields for "As Mentor" and "As Mentee" (a person is not required to be both, the default of each is "not applicable," but at least one needs filled out)
+      * An "is public" flag on whether a Mentor or Mentee is available for public connections.
    * Demo guest login to try the site out
    * Only logged in users can Connect, Discuss, and Make/Achieve Steps toward Goals
    * Users have "roles" based on Connections to other users, which is one of three states:
@@ -22,8 +24,8 @@
    * A Connection is the establishing of a Mentor/Mentee relationship between two users. It contains:
       * The id's of the two users
       * A status (either "pending" upon invite/request, "established" on acceptance or "rejected" if rejected; BONUS: make a "stale" status that acts as a middle ground for severing previously established connections)
-   * A Mentor can send a timed invite (expiration period) to any person on the 'Want a Mentor', if the Mentee accepts, a Connection is established.
-   * A Mentee can send a timed request (expiration period) to any person on the 'Available to be a Mentor', if the Mentor accepts, a Connection is established.
+   * BONUS: A Mentor can send a timed invite (expiration period) to any person on the 'Want a Mentor', if the Mentee accepts, a Connection is established.
+   * BONUS: A Mentee can send a timed request (expiration period) to any person on the 'Available to be a Mentor', if the Mentor accepts, a Connection is established.
    * **Views Needed**
       * A list of users publicly 'Available to be a Mentor'
       * A list of users publicly who 'Want a Mentor'
