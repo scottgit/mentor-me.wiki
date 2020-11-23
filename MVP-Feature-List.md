@@ -1,6 +1,6 @@
 ## 1. Hosting on Heroku
 ## 2. Users
-   * Sign up, sign in, log out, delete account
+   * Sign up, sign in, log out
       * Unique username
       * Unique email
       * Non-unique Go-by names
