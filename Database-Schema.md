@@ -24,8 +24,8 @@
 
    2\. for who is a _Mentor_ of "me" (my `id`), again, is the `foreignKey` and in that relation is in the `userId` position on the `Connections` table, while who is my Mentor is the `otherKey` and has their `id` in the `mentorId` position of the table. Here is the example layout of that relation:
   ```
-  Users.belongsToMany(models.Users, {through: Connections, as: "mentoring", foreignKey: "mentorId", otherKey: "userId"});
-  Users.belongsToMany(models.Users, {through: Connections, as: "learning", foreignKey: "userId", otherKey: "mentorId"});
+  User.belongsToMany(models.Users, {through: "Connections", as: "mentoring", foreignKey: "mentorId", otherKey: "userId"});
+  User.belongsToMany(models.Users, {through: "Connections", as: "learning", foreignKey: "userId", otherKey: "mentorId"});
   ```
 ## Connections table
 
