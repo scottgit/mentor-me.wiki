@@ -35,11 +35,11 @@
 | `userId`         | integer       | not null, foreign key                        |
 | `mentorId`       | integer       | not null, foreign key                        |
 | `status`         | enum          | values: 'pending', 'established', 'rejected' |
-| `initiator`      | integer       | not null                                     |
+| `initiatorId`    | integer       | not null                                     |
 | `createdAt`      | datetime      | not null                                     |
 | `updatedAt`      | datetime      | not null                                     |
 
-- The `initiator` is the user to first make the pending request for a connection.
+- The `initiatorId` is the user to first make the pending request for a connection.
 - Sequelize `hasMany` `Discussions` association
 - Sequelize `hasMany` `Goals` association
 
