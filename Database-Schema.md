@@ -45,14 +45,14 @@
 
 ## Discussions table
 
-| **column name**  | **data type** | **details**               |
-| ---------------- | ------------- | ------------------------- |
-| `id`             | integer       | not null, primary key     |
-| `connectionId`   | integer       | not null, foreign key     |
-| `title`          | string(255)   | not null                  |
-| `stream`         | json          | <object of posts>         |
-| `createdAt`      | datetime      | not null                  |
-| `updatedAt`      | datetime      | not null                  |
+| **column name**  | **data type** | **details**                 |
+| ---------------- | ------------- | --------------------------- |
+| `id`             | integer       | not null, primary key       |
+| `connectionId`   | integer       | not null, foreign key       |
+| `title`          | string(255)   | not null                    |
+| `stream`         | json          | not null /*object of posts/*|
+| `createdAt`      | datetime      | not null                    |
+| `updatedAt`      | datetime      | not null                    |
 
 - Sequelize `belongsTo` `Connections` association
 
