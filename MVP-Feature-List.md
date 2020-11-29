@@ -29,20 +29,20 @@
    * **Views Needed**
       * A list of users publicly 'Available to be a Mentor'
       * A list of users publicly who 'Want a Mentor'
-      * An 'Connect Up' view to discuss/confirm establishing a connection
-      * A 'Meeting Room' for established connections to house the discussions and have a listing and status of goals
+      * A 'Pending' view to discuss/confirm establishing a connection after inviting or being requested
+      * A 'Discussions' view for established connections to house the discussions and have a listing and status of goals
 ## 4. Discussions
    * A Discussion is a private "chat" stream between two users. It contains:
       * A title
-      * A series of **non-editable ** postings by each user that only they can view
+      * A series of **non-editable** postings by each user that only they can view
          * With date/time stamp
          * User that posted
-   * A Discussion is automatically associated with a pending Connection invite/request so that the two users can determine if a Connection should be made; if a connection is established, then that Discussion is saved into the Connection, otherwise it is removed when the invite/request expires.
-   * Any number of Discussions can be titled and attached to the 'Meeting Room' between Mentor/Mentee.
+   * A Discussion is automatically associated with a pending Connection invite/request so that the two users can determine if a Connection should be made; if a connection is established, then that Discussion remains, otherwise it is removed when the invite/request is rejected.
+   * Any number of Discussions can be titled and attached to the 'Discussions' between Mentor/Mentee.
    * **Views Needed**
-      * A container to house a specific discussion stream, shown in either the 'Connect Up' room or the 'Meeting Room'
-      * A navigational listing of discussions within a connection for the 'Meeting Room'
-## 5. Steps and Goals
+      * A container to house a specific discussion stream, shown in either the 'Pending' room or the 'Discussions'
+      * A navigational listing of discussions within a connection for the 'Discussions'
+## 5. BONUS: Steps and Goals
    * Steps are simply a task to complete, created by a Mentor (usually in discussion with the Mentee), that contains:
       * The instructions for the step
       * A checkbox only available for the Mentee to mark as completed
@@ -57,11 +57,11 @@
    * Error free
 ## 7. Production README
    * Brief explanation of what the app is and does
-   * How to start development environment
    * Technologies used
+   * Styling
    * Link to live site
    * Link to Wiki docs
-   * Discussion of two features that show off technical abilities
+   * Discussion of at least two features that show off technical abilities
    * Discussion of both challenges faced and the way the those were solved
    * Code snippets to highlight the best code
      
